@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My First App</title>
+    <style>
+        * {
+            transition: all 0.3s ease;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 50px 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            min-height: 100vh;
+            margin: 0;
+        }
+        
+        /* تأثير الحركة للعنوان */
+        h1 { 
+            font-size: 28px; 
+            margin-bottom: 10px;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        p { font-size: 18px; margin-bottom: 20px; }
+        
+        /* حقل الإدخال مع تأثير */
+        input {
+            padding: 12px 20px;
+            font-size: 16px;
+            border: 3px solid white;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            width: 80%;
+            text-align: center;
+            outline: none;
+        }
+        
+        input:focus {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(255,255,255,0.5);        }
+        
+        /* الأزرار مع تأثير */
+        button {
+            background: white;
+            color: #764ba2;
+            border: none;
+            padding: 15px 30px;
+            font-size: 16px;
+            border-radius: 50px;
+            font-weight: bold;
+            margin: 5px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+        
+        button:active { 
+            transform: scale(0.95) translateY(0);
+        }
+        
+        /* رسالة الترحيب مع تأثير */
+        #welcomeText {
+            margin-top: 20px;
+            font-size: 22px;
+            font-weight: bold;
+            animation: fadeIn 1s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .saved-notice {
+            background: rgba(255,255,255,0.2);
+            padding: 10px;
+            border-radius: 10px;
+            margin-top: 30px;
+            font-size: 14px;
+        }
+        
+        /* زر تغيير اللون */
+        #colorBtn {
+            background: #ffd700;
+            color: #333;            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Welcome to Programming! 👋</h1>
+    <p>This is my first app ever!</p>
+    
+    <input type="text" id="nameInput" placeholder="اكتب اسمك هنا...">
+    
+    <br>
+    
+    <button onclick="saveAndWelcome()">حفظ وترحيب</button>
+    <button onclick="clearData()">مسح البيانات</button>
+    <button onclick="changeColor()" id="colorBtn">🎨 تغيير اللون</button>
+    
+    <p id="welcomeText"></p>
+    
+    <div class="saved-notice" id="saveNotice"></div>
+
+    <script>
+        // قائمة الألوان المتاحة
+        const colors = [
+            { from: '#667eea', to: '#764ba2' },
+            { from: '#f093fb', to: '#f5576c' },
+            { from: '#4facfe', to: '#00f2fe' },
+            { from: '#43e97b', to: '#38f9d7' },
+            { from: '#fa709a', to: '#fee140' },
+            { from: '#30cfd0', to: '#330867' },
+            { from: '#a8edea', to: '#fed6e3' }
+        ];
+        
+        let currentColorIndex = 0;
+        
+        // عند فتح التطبيق
+        window.onload = function() {
+            var savedName = localStorage.getItem('userName');
+            if(savedName) {
+                document.getElementById('nameInput').value = savedName;
+                document.getElementById('welcomeText').innerText = 
+                    '🎉 مرحباً بك يا ' + savedName + '! أنت مبرمج رائع!';
+                document.getElementById('saveNotice').innerText = 
+                    '✅ اسمك محفوظ في التطبيق';
+            } else {
+                document.getElementById('saveNotice').innerText = 
+                    '⚠️ لم يتم حفظ اسمك بعد';
+            }
+        };
+        
+        function saveAndWelcome() {            var name = document.getElementById('nameInput').value;
+            
+            if(name.trim() === "") {
+                alert('الرجاء كتابة اسمك أولاً! 😊');
+            } else {
+                localStorage.setItem('userName', name);
+                
+                document.getElementById('welcomeText').innerText = 
+                    '🎉 مرحباً بك يا ' + name + '! أنت مبرمج رائع!';
+                document.getElementById('saveNotice').innerText = 
+                    '✅ تم حفظ اسمك بنجاح!';
+                
+                // تأثير إضافي: تغيير اللون تلقائياً
+                changeColor();
+            }
+        }
+        
+        function clearData() {
+            localStorage.removeItem('userName');
+            document.getElementById('nameInput').value = '';
+            document.getElementById('welcomeText').innerText = '';
+            document.getElementById('saveNotice').innerText = 
+                '⚠️ تم مسح البيانات';
+        }
+        
+        // دالة تغيير اللون
+        function changeColor() {
+            currentColorIndex = (currentColorIndex + 1) % colors.length;
+            const color = colors[currentColorIndex];
+            
+            document.body.style.background = 
+                `linear-gradient(135deg, ${color.from} 0%, ${color.to} 100%)`;
+            
+            // تأثير وميض بسيط
+            document.body.style.opacity = '0.8';
+            setTimeout(() => {
+                document.body.style.opacity = '1';
+            }, 200);
+        }
+    </script>
+</body>
+</html>
